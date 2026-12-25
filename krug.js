@@ -61,7 +61,7 @@ function go(s){fl=reduce?1:0;stage=s;st.dataset.stage=s;
 if(s==="lepka"){done=heat=0;sovet.textContent="Шаг 1. Потяните глину в сторону, ваза меняет форму"}
 if(s==="cvet")sovet.textContent="Шаг 2. Выберите цвет глазури. До печи он бледный";
 if(s==="ogon"){tf=0;sovet.textContent="Шаг 3. Ваза в печи, цвет просыпается…";if(reduce){done=1;go("gotovo");return}}
-if(s==="gotovo"){sovet.textContent="Готово! Сделайте такую у нас и заберите домой";$("takuyu").href="https://t.me/shaninka_64?text="+encodeURIComponent(`Здравствуйте! На вашем сайте у меня получилась ваза, глазурь ${G[g][0].toLowerCase()}. Хочу сделать такую в мастерской. Когда можно прийти?`)}wake()}
+if(s==="gotovo"){sovet.textContent="Готово! Сделайте такую у нас и заберите домой";$("takuyu").href="https://t.me/irina_master_sites_bot"}wake()}
 const pos=e=>{const b=cv.getBoundingClientRect(),k=Math.min(b.width/W,b.height/H);return[(e.clientX-b.left-b.width/2)/k,(e.clientY-b.top-(b.height-H*k))/k]};
 const tyan=(v,to,f)=>{for(let i=0;i<=N;i++){const d=(i/N-v)/.17;P[i]=Math.max(24,Math.min(132,P[i]+(to-P[i])*Math.exp(-d*d)*f))}};
 cv.addEventListener("pointerdown",e=>{if(stage!=="lepka")return;const [x,y]=pos(e),v=(BY-y+6)/h;if(v<-.12||v>1.2)return;drag={off:Math.abs(x)-R(v)};trog=true;target=null;cv.setPointerCapture(e.pointerId)});
